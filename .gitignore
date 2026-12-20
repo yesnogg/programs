@@ -1,0 +1,27 @@
+# Build output, test ledgers and generated program keypairs
+target/
+test-ledger/
+.anchor/
+*.so
+*.dylib
+*.log
+
+# Local accounts, credentials and signing material
+.env
+.env.*
+.keys/
+.secrets/
+secrets.json
+credentials*.json
+*keypair*.json
+*wallet*.json
+id.json
+*.pem
+*.key
+*.p12
+*.pfx
+.cargo/credentials*
+.DS_Store
+
+# Offline binary test dependencies
+node_modules/

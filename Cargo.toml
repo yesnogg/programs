@@ -1,0 +1,12 @@
+[workspace]
+members = ["programs/yesno"]
+resolver = "2"
+
+# Deployment rent is paid per byte of program, so release builds optimise for
+# size. Overflow checks stay on: an arithmetic slip must abort, never wrap.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
+strip = true

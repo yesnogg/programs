@@ -1,0 +1,30 @@
+[package]
+name = "yesno"
+version = "0.2.0"
+description = "Five-minute prediction rounds on any Solana token, staked in SOL"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "yesno"
+
+[features]
+# The program's own small panic handler (src/lib.rs) replaces the default one.
+default = ["custom-panic"]
+# Lets tests and tools link the program as a library without its entrypoint.
+no-entrypoint = []
+# Declared because solana-program's entrypoint macro tests for them.
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+solana-program = "2.3"
+solana-system-interface = "1"
+
+[dev-dependencies]
+solana-program-test = "2.3"
+solana-sdk = "2.3"
+tokio = { version = "1", features = ["macros"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

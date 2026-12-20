@@ -1,0 +1,12 @@
+{
+  "name": "yesno-v3-local-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node lifecycle.mjs"
+  },
+  "dependencies": {
+    "@solana/kit": "8.7.0",
+    "litesvm": "1.6.4"
+  }
+}
